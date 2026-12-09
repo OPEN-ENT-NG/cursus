@@ -20,7 +20,7 @@
     </scm>
 
     <properties>
-        <entcore.version>6.18-SNAPSHOT</entcore.version>
+        <entcore.version>7.0-SNAPSHOT</entcore.version>
         <entCoreLibsVersion>6.16-SNAPSHOT</entCoreLibsVersion>
     </properties>
 
