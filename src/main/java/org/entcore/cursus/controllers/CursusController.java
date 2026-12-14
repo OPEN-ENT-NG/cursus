@@ -207,6 +207,13 @@ public class CursusController extends BaseController {
 	 */
 	private class CursusService{
 
+		private void logErrorResponse(final String context, final HttpClientResponse response){
+			final String status = context + " External web service answered " + response.statusCode() + " " + response.statusMessage();
+			response.body()
+					.onSuccess(body -> log.error(status + " : " + body.toString()))
+					.onFailure(th -> log.error(status + " (body unreadable)", th));
+		}
+
 		public void authWrapper(final Handler<Boolean> handler){
 			JsonObject authObject = new JsonObject();
 			if(cursusMap.get("auth") != null)
@@ -235,8 +242,8 @@ public class CursusController extends BaseController {
 					.flatMap(request -> request.send(authConf.encode()))
 					.onSuccess(response -> {
 						if(response.statusCode() >= 300){
+							logErrorResponse("[Cursus][refreshToken]", response);
 							handler.handle(false);
-							log.error(response.statusMessage());
 							return;
 						}
 
@@ -250,6 +257,9 @@ public class CursusController extends BaseController {
 								handler.handle(true);
 							}
 						});
+					}).onFailure(throwable -> {
+						log.error("[Cursus][refreshToken] Error while refreshing token", throwable);
+						handler.handle(false);
 					});
 		}
 
@@ -301,8 +311,8 @@ public class CursusController extends BaseController {
 							.flatMap(request -> request.send(reqBody.encode()))
 							.onSuccess(response -> {
 								if(response.statusCode() >= 300){
+									logErrorResponse("[Cursus][refreshWallets]", response);
 									handler.handle(false);
-									log.error(response.statusMessage());
 									return;
 								}
 
@@ -317,6 +327,9 @@ public class CursusController extends BaseController {
 										}
 									}
 								});
+							}).onFailure(throwable -> {
+								log.error("[Cursus][refreshWallets] Error while fetching wallets", throwable);
+								handler.handle(false);
 							});
 				}
 			});
@@ -346,6 +359,7 @@ public class CursusController extends BaseController {
 							.flatMap(request -> request.send(reqBody.encode()))
 							.onSuccess(response -> {
 								if(response.statusCode() >= 300){
+									logErrorResponse("[Cursus][getUserInfo]", response);
 									handler.handle(new Either.Left<String, JsonArray>("invalid.status.code"));
 									return;
 								}
@@ -355,6 +369,9 @@ public class CursusController extends BaseController {
 										handler.handle(new Either.Right<String, JsonArray>(new JsonArray(body.toString())));
 									}
 								});
+							}).onFailure(throwable -> {
+								log.error("[Cursus][getUserInfo] Error while fetching user info", throwable);
+								handler.handle(new Either.Left<>("unknown.error"));
 							});
 				}
 			});
@@ -385,6 +402,7 @@ public class CursusController extends BaseController {
 							.flatMap(request -> request.send(reqBody.encode()))
 							.onSuccess(response -> {
 								if(response.statusCode() >= 300){
+									logErrorResponse("[Cursus][getSales]", response);
 									handler.handle(new Either.Left<String, JsonArray>("invalid.status.code"));
 									return;
 								}
@@ -394,6 +412,9 @@ public class CursusController extends BaseController {
 										handler.handle(new Either.Right<String, JsonArray>(new JsonArray(body.toString())));
 									}
 								});
+							}).onFailure(throwable -> {
+								log.error("[Cursus][getSales] Error while fetching sales", throwable);
+								handler.handle(new Either.Left<>("unknown.error"));
 							});
 				}
 			});

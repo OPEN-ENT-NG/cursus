@@ -52,12 +52,12 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>io.gatling.highcharts</groupId>
-            <artifactId>gatling-charts-highcharts</artifactId>
-            <version>${gatlingHighchartsVersion}</version>
-            <scope>test</scope>
+            <groupId>org.entcore</groupId>
+            <artifactId>session</artifactId>
+            <version>${entCoreLibsVersion}</version>
+            <scope>runtime</scope>
+            <classifier>fat</classifier>
         </dependency>
-
     </dependencies>
 </project>
 
