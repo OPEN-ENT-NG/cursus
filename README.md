@@ -20,12 +20,12 @@
 
 `cursusVersion=[VERSION]`
 
-**test/conf.properties**
+**conf.properties**
 
 ```groovy
 widgets=[autres widgets...], {"name": "cursus", "path": "/cursus/public/template/cursus-widget.html", "js": "/cursus/public/js/cursus-widget.js", "i18n": "/cursus/i18n"}
 cursusEndpoint=[ENDPOINT]
-authConf=[CONF]
+cursusAuthConf=[CONF]
 ```
 
 #### Champs spécifiques pour le déploiement
@@ -42,7 +42,7 @@ authConf=[CONF]
 }
 ```
 
-*Mapping dans conf/test.properties du springboard :*
+*Mapping dans le conf.properties du springboard :*
 
-`"webserviceEndpoint": ${cursusEndpoint}`
+`"webserviceEndpoint": "${cursusEndpoint}"`
 `"authConf": ${cursusAuthConf}`
